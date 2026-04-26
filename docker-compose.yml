@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ecomm-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    # Optional: if you want to require a password, uncomment the next line
+    # command: redis-server --requirepass your_password
+
+volumes:
+  redis_data:
